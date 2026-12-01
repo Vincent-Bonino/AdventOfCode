@@ -1,0 +1,12 @@
+use aoc26_macros::AocTileEnum;
+
+#[derive(AocTileEnum, Clone, Default, Debug)]
+pub enum Tile00 {
+    #[tile(chr = '#')]
+    Wall,
+    #[default]
+    #[chr = '.']
+    Floor,
+    #[chr = '~']
+    Water,
+}
