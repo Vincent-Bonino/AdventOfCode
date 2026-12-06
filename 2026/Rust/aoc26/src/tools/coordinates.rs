@@ -112,7 +112,7 @@ impl Coordinates {
 /// Build [`Coordinates`] casting provided arguments as [`CoordIntType`].
 macro_rules! coord {
     ($x:expr, $y:expr) => {
-        Coordinates::new($x as CoordIntType, $y as CoordIntType)
+        Coordinates::new(($x) as CoordIntType, ($y) as CoordIntType)
     };
 }
 //pub(crate) use coord;
@@ -223,6 +223,18 @@ impl Add<&Direction> for Coordinates {
 }
 
 // --- Substractions ---
+
+/// Implement substraction with itself.
+impl Sub for Coordinates {
+    type Output = Self;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        Self::Output {
+            x: self.x - rhs.x,
+            y: self.y - rhs.y,
+        }
+    }
+}
 
 /// Implementation of substraction with &[`Direction`].
 impl Sub<&Direction> for Coordinates {
