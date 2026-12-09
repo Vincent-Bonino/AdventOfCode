@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::fmt::{Debug, Display, Formatter};
 use std::num::TryFromIntError;
-use std::ops::{Add, Mul, Sub};
+use std::ops::{Add, Div, Mul, Sub};
 
 use colored::Colorize;
 
@@ -262,6 +262,23 @@ where
         Self::Output {
             x: self.x * rhs.into(),
             y: self.y * rhs.into(),
+        }
+    }
+}
+
+// --- Divisions ---
+
+/// Implementation of divisions with integers.
+impl<T> Div<T> for Coordinates
+where
+    T: Copy + Into<CoordIntType>,
+{
+    type Output = Self;
+
+    fn div(self, rhs: T) -> Self::Output {
+        Self::Output {
+            x: self.x / rhs.into(),
+            y: self.y / rhs.into(),
         }
     }
 }

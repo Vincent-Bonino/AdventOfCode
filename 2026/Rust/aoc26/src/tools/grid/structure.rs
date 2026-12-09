@@ -70,8 +70,11 @@ impl<T> Grid<T> {
     #[inline]
     /// Determines if a coordinates represent a value of the grid.
     pub fn is_in_bounds(&self, coordinates: &Coordinates) -> bool {
-        let (r, c): (usize, usize) = coordinates.as_usize_tuple_unchecked();
-        self._is_in_bounds(r, c)
+        if let Ok((r, c)) = coordinates.as_usize_tuple() {
+            self._is_in_bounds(r, c)
+        } else {
+            false
+        }
     }
 
     #[inline]
