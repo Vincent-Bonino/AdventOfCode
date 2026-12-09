@@ -27,7 +27,7 @@ fn main() {
     println!("Advent of Code 2026!\n");
 
     // Create index of solutions
-    let solutions: Vec<Box<dyn Aoc26Solution>> = build_solution_index!(01, 02, 03, 04, 05, 06);
+    let solutions: Vec<Box<dyn Aoc26Solution>> = build_solution_index!(01, 02, 03, 04, 05, 06, 07, 08, 09);
 
     let args: Aoc26Args = Aoc26Args::parse();
     let result = match args.command {
