@@ -109,6 +109,7 @@ pub struct CoordEnumerate<I> {
     iter: I,
     count: usize,
 
+    #[allow(dead_code)]
     rows: usize,
     cols: usize,
 }
@@ -125,7 +126,7 @@ impl<I> CoordEnumerate<I> {
 
     #[inline]
     fn revert_index(&self, index: usize) -> (usize, usize) {
-        (index / self.cols, index % self.rows)
+        (index / self.cols, index % self.cols)
     }
 }
 

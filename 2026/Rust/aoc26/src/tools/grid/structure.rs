@@ -62,7 +62,7 @@ impl<T> Grid<T> {
 
     #[inline]
     pub(super) fn revert_index(&self, index: usize) -> (usize, usize) {
-        (index % self.rows, index / self.cols)
+        (index / self.cols, index % self.cols)
     }
 
     // Bounds check

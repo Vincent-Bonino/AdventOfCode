@@ -80,6 +80,52 @@ impl<T: Default + TryFrom<char>> Grid<T> {
                 .join("; "))
         }
     }
+
+    /// Build a grid from the provided string.
+    ///
+    /// Provided `allowed_markers` will be replaced by `T::default`,
+    /// and their coordinates will be returned with the built grid as a [`HashMap`].
+    pub fn from_str_with_marker_list(
+        value: &str,
+        allowed_markers: &[char],
+    ) -> Result<(Self, HashMap<char, Vec<Coordinates>>), String> {
+        let mut unknown_chars: HashMap<char, Vec<Coordinates>> = HashMap::new();
+
+        let mut markers: HashMap<char, Vec<Coordinates>> = HashMap::new();
+        let grid: Self = Self::from_nested(
+            value
+                .lines()
+                .enumerate()
+                .map(|(line_idx, line)| {
+                    line.chars()
+                        .enumerate()
+                        .map(|(chr_index, chr)| match chr.try_into() {
+                            Ok(t) => t,
+                            Err(_) => {
+                                let coord: Coordinates = coord!(line_idx, chr_index);
+                                if allowed_markers.contains(&chr) {
+                                    markers.entry(chr).or_default().push(coord);
+                                } else {
+                                    unknown_chars.entry(chr).or_default().push(coord);
+                                }
+                                T::default()
+                            }
+                        })
+                        .collect()
+                })
+                .collect(),
+        );
+
+        if unknown_chars.is_empty() {
+            Ok((grid, markers))
+        } else {
+            Err(unknown_chars
+                .into_iter()
+                .map(|(chr, coords)| format!("Unknown char '{chr}' at {coords:?}"))
+                .collect::<Vec<String>>()
+                .join("; "))
+        }
+    }
 }
 
 // Display of the grid
